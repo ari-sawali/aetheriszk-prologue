@@ -256,8 +256,8 @@ const Shot1 = ({t, frame}: {t: number; frame: number}) => {
 // ---------- SHOT 2: the Lamplighter walks, one lamp per step ----------
 const Shot2 = ({t, frame}: {t: number; frame: number}) => {
   const walkT = t - EV.walk_from;
-  const figX = lerpN(-260, 1340, smo(walkT / Math.max(0.1, EV.walk_to - EV.walk_from)));
-  const pan = interpolate(figX, [-260, 1340], [0, -160], clamp);
+  const figX = lerpN(-60, 1340, smo(walkT / Math.max(0.1, EV.walk_to - EV.walk_from)));
+  const pan = interpolate(figX, [-60, 1340], [0, -160], clamp);
   const lampXs = [60, 240, 420, 600, 780, 960, 1140];
   const redIdx = 5;
   return (
@@ -482,8 +482,9 @@ const Watermark = () => (
 );
 
 const ClockHUD = ({t}: {t: number}) => {
-  // clock runs 03:32:46 + t, freezes at 03:33:00 after clock_zero_at
-  const totalSec = 46 + t;
+  // clock starts 03:32:13 and ticks in real time, hitting 03:33:00
+  // exactly at clock_zero_at (46.888s) when the red lamp switches on
+  const totalSec = 13.112 + t;
   const frozen = t >= EV.clock_zero_at;
   const dispSec = frozen ? 60 : Math.min(60, Math.floor(totalSec));
   const mm = dispSec >= 60 ? '33' : '32';
